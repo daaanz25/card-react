@@ -1,10 +1,14 @@
 import { useState } from "react";
-function ProfileCard({ nama, prodi, gambar }) {
+function ProfileCard({ nama, prodi, gambar, onFollowChange}) {
   const [isFollow, setIsFollow] = useState(false);
 
   const handleFollow = () => {
-    setIsFollow(!isFollow);
+    const newState = !isFollow;
+    setIsFollow(newState);
+
+    onFollowChange(newState);
   };
+
   return (
     <div className="bg-white shadow-lg rounded-2xl p-6 w-80 text-center hover:scale-105 transition duration-300">
       <img
